@@ -5,7 +5,7 @@
 Release Notes
 =============
 
-1.0.0-next
+1.0.1
 ----------
 
 - Validate category names (``-C``) to make sure it is safe to use them.
