@@ -5,6 +5,7 @@ find-work
 =========
 
 [![Build Status](https://drone.tildegit.org/api/badges/CyberTaIlor/find-work/status.svg)](https://drone.tildegit.org/CyberTaIlor/find-work)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17012/badge)](https://www.bestpractices.dev/projects/17012)
 
 find-work is a utility for Gentoo repository maintainers that helps them find
 ebuilds to improve.
