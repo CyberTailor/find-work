@@ -56,6 +56,7 @@ extlinks = {
     'pypi': ('https://pypi.org/project/%s/', '%s'),
 }
 intersphinx_mapping = {
+    'python': ('https://docs.python.org/3/', None),
     'aiohttp': ('https://docs.aiohttp.org/en/stable', None),
     'click': ('https://click.palletsprojects.com/en/latest', None),
     'requests': ('https://requests.readthedocs.io/en/latest/', None),

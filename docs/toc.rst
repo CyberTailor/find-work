@@ -22,6 +22,7 @@ Table of Contents
 .. toctree::
    :caption: Developer Documentation
 
+   plugin-howto
    contributing
    reference
 
