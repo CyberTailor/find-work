@@ -10,6 +10,8 @@ Release Notes
 
 - Validate category names (``-C``) to make sure it is safe to use them.
 
+- Remove the timeout in :py:func:`~.aiohttpsession`.
+
 1.0.0
 -----
 

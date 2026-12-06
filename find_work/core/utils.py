@@ -105,12 +105,11 @@ def extract_package_name(line: str) -> str | None:
 @asynccontextmanager
 async def aiohttp_session() -> AsyncGenerator[aiohttp.ClientSession, None]:
     """
-    Construct an :py:class:`aiohttp.ClientSession` object with out settings.
+    Construct an :py:class:`aiohttp.ClientSession` object with our settings.
     """
 
     headers = {"user-agent": USER_AGENT}
-    timeout = aiohttp.ClientTimeout(total=30)
-    session = aiohttp.ClientSession(headers=headers, timeout=timeout)
+    session = aiohttp.ClientSession(headers=headers)
 
     try:
         yield session
@@ -120,7 +119,7 @@ async def aiohttp_session() -> AsyncGenerator[aiohttp.ClientSession, None]:
 
 def requests_session() -> requests.Session:
     """
-    Construct an :py:class:`requests.Session` object with out settings.
+    Construct a :py:class:`requests.Session` object with our settings.
     """
     session = requests.Session()
     session.headers["user-agent"] = USER_AGENT
