@@ -6,11 +6,11 @@ Release Notes
 =============
 
 1.0.1
-----------
+-----
 
 - Validate category names (``-C``) to make sure it is safe to use them.
 
-- Remove the timeout in :py:func:`~.aiohttpsession`.
+- Remove the timeout in :py:func:`~.aiohttp_session`.
 
 - Drop Python 3.11 support.
 
