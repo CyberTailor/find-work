@@ -1,12 +1,10 @@
 # SPDX-License-Identifier: WTFPL
-# SPDX-FileCopyrightText: 2024 Anna <cyber@sysrq.in>
+# SPDX-FileCopyrightText: 2024-2026 Anna <cyber@sysrq.in>
 # No warranty
 
 """
 Results reporter for the console.
 """
-
-from typing import Any, TypeVar
 
 from pydantic import validate_call
 
@@ -23,10 +21,8 @@ try:
 except ModuleNotFoundError:
     _HAS_TABULATE = False
 
-T = TypeVar("T")
 
-
-class TabulateConsoleReporter(AbstractReporter[T]):
+class TabulateConsoleReporter[T](AbstractReporter[T]):
     """
     Console reporter using the Tabulate library.
     """
@@ -34,7 +30,7 @@ class TabulateConsoleReporter(AbstractReporter[T]):
     reporter_name = "console"
     _items: list[T]
 
-    def __enter__(self) -> "TabulateConsoleReporter":
+    def __enter__(self) -> "TabulateConsoleReporter[T]":
         self._items = []
 
         return self
@@ -59,7 +55,7 @@ class ConsoleVersionBumpReporter(AbstractReporter[VersionBump]):
 class ConsoleBugViewReporter(TabulateConsoleReporter[BugView]):
     result_type = BugView
 
-    def __exit__(self, *args: Any) -> None:
+    def __exit__(self, *args: object) -> None:
         print(tabulate(self._items, tablefmt="plain"))  # type: ignore
 
     @validate_call

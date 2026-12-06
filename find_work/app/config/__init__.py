@@ -42,7 +42,7 @@ class CustomFlag(click.Option):
                          is_flag=True, expose_value=False)
 
     def handle_parse_result(self, ctx: click.Context,
-                            *args: Any, **kwargs: Any) -> tuple[Any, list[str]]:
+                            *args: Any, **kwargs: Any) -> tuple[object, list[str]]:
         rv_value, rv_args = super().handle_parse_result(ctx, *args, **kwargs)
 
         if rv_value:
@@ -136,10 +136,11 @@ class ClickExecutorGroup(click.Group):
 
     @staticmethod
     @validate_call
-    def _new_click_option(opt_module: str, opt_name: str,
-                          opt_obj: ConfigAliasValue) -> Callable:
+    def _new_click_option(
+        opt_module: str, opt_name: str, opt_obj: ConfigAliasValue
+    ) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
 
-        def callback(ctx: click.Context, param: click.Option, value: Any) -> None:
+        def callback(ctx: click.Context, param: click.Option, value: object) -> None:
             if not value or ctx.resilient_parsing:
                 return
             options: MainOptions = ctx.obj
@@ -158,7 +159,7 @@ class ClickExecutorGroup(click.Group):
         return click.option(*opt_obj.names, callback=callback, is_flag=is_flag)
 
     @validate_call
-    def _callback_from_config(self, alias_name: str) -> Callable | None:
+    def _callback_from_config(self, alias_name: str) -> Callable[..., None] | None:
 
         @click.pass_context
         def callback(ctx: click.Context, **kwargs: Any) -> None:

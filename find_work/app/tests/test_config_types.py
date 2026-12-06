@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: WTFPL
-# SPDX-FileCopyrightText: 2024 Anna <cyber@sysrq.in>
+# SPDX-FileCopyrightText: 2024-2026 Anna <cyber@sysrq.in>
 # No warranty
 
 import tomllib
@@ -22,7 +22,7 @@ def test_alias_empty():
 
 def test_alias_type_error():
     with pytest.raises(ValidationError):
-        ConfigRoot.model_validate({"alias": "hello"}).aliases
+        return ConfigRoot.model_validate({"alias": "hello"}).aliases
 
 
 def test_alias_sample():
@@ -63,7 +63,7 @@ def test_flag_empty():
 
 def test_flag_type_error():
     with pytest.raises(ValidationError):
-        ConfigRoot.model_validate({"flag": "hello"}).flags
+        return ConfigRoot.model_validate({"flag": "hello"}).flags
 
 
 def test_flag_sample():

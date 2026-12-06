@@ -73,7 +73,7 @@ def test_pkgcheck_results_none(capfd: pytest.CaptureFixture[str]):
 
 
 def test_pkgcheck_results_roundtrip(capfd: pytest.CaptureFixture[str]):
-    result = {
+    result: PkgcheckResultsGroup = {
         "atom": "dev-foo/bar",
         "results": {
             PkgcheckResult(

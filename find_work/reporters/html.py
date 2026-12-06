@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: WTFPL
-# SPDX-FileCopyrightText: 2024 Anna <cyber@sysrq.in>
+# SPDX-FileCopyrightText: 2024-2026 Anna <cyber@sysrq.in>
 # No warranty
 
 """
@@ -8,7 +8,6 @@ Results reporter for the web.
 
 import html
 from collections.abc import Sequence
-from typing import Any, TypeVar
 
 from pydantic import validate_call
 
@@ -25,10 +24,8 @@ try:
 except ModuleNotFoundError:
     _HAS_TABULATE = False
 
-T = TypeVar("T")
 
-
-class HtmlReporter(AbstractReporter[T]):
+class HtmlReporter[T](AbstractReporter[T]):
     """
     HTML reporter using the Tabulate library.
     """
@@ -36,7 +33,7 @@ class HtmlReporter(AbstractReporter[T]):
     reporter_name = "html"
     _items: list[T]
 
-    def __enter__(self) -> "HtmlReporter":
+    def __enter__(self) -> "HtmlReporter[T]":
         self._items = []
 
         return self
@@ -53,7 +50,7 @@ class HtmlReporter(AbstractReporter[T]):
 class HtmlVersionBumpReporter(HtmlReporter[VersionBump]):
     result_type = VersionBump
 
-    def __exit__(self, *args: Any) -> None:
+    def __exit__(self, *args: object) -> None:
         headers: list[str] = [
             "Package name",
             "Repository version",
@@ -70,7 +67,7 @@ class HtmlVersionBumpReporter(HtmlReporter[VersionBump]):
 class HtmlBugViewReporter(HtmlReporter[BugView]):
     result_type = BugView
 
-    def __exit__(self, *args: Any) -> None:
+    def __exit__(self, *args: object) -> None:
         headers: list[str] = [
             "ID",
             "Changed",

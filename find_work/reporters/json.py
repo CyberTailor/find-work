@@ -1,12 +1,10 @@
 # SPDX-License-Identifier: WTFPL
-# SPDX-FileCopyrightText: 2024 Anna <cyber@sysrq.in>
+# SPDX-FileCopyrightText: 2024-2026 Anna <cyber@sysrq.in>
 # No warranty
 
 """
 Results reporter for machine-readable JSON output.
 """
-
-from typing import Any, TypeVar
 
 from pydantic import TypeAdapter, validate_call
 
@@ -17,10 +15,8 @@ from find_work.core.types.results import (
     VersionBump,
 )
 
-T = TypeVar("T")
 
-
-class JsonReporter(AbstractReporter[T]):
+class JsonReporter[T](AbstractReporter[T]):
     """
     JSON reporter using Pydantic model serialization.
     """
@@ -28,7 +24,7 @@ class JsonReporter(AbstractReporter[T]):
     reporter_name = "json"
     _items: list[T]
 
-    def __enter__(self) -> "JsonReporter":
+    def __enter__(self) -> "JsonReporter[T]":
         self._items = []
 
         return self
@@ -37,7 +33,7 @@ class JsonReporter(AbstractReporter[T]):
     def add_result(self, item: T) -> None:
         self._items.append(item)
 
-    def __exit__(self, *args: Any) -> None:
+    def __exit__(self, *args: object) -> None:
         self.options.echo(
             TypeAdapter(list[T]).dump_json(
                 self._items, indent=2

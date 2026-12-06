@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: WTFPL
-# SPDX-FileCopyrightText: 2024 Anna <cyber@sysrq.in>
+# SPDX-FileCopyrightText: 2024-2026 Anna <cyber@sysrq.in>
 # No warranty
 
 """
@@ -8,14 +8,11 @@ Result reporters to use for output.
 
 from abc import abstractmethod
 from contextlib import AbstractContextManager
-from typing import Any, Generic, TypeVar
 
 from find_work.core.cli.options import MainOptions
 
-T = TypeVar("T")
 
-
-class AbstractReporter(AbstractContextManager, Generic[T]):
+class AbstractReporter[T](AbstractContextManager["AbstractReporter[T]"]):
     """
     Generic class for result reporters.
     """
@@ -33,7 +30,7 @@ class AbstractReporter(AbstractContextManager, Generic[T]):
 
         self.options = options
 
-    def __exit__(self, *args: Any) -> None:
+    def __exit__(self, *args: object) -> None:
         return None
 
     @abstractmethod

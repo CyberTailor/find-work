@@ -112,7 +112,7 @@ def test_pkgcheck_results(capfd: pytest.CaptureFixture[str]):
     with XmlPkgcheckResultReporter(MainOptions()) as reporter:
         reporter.add_result({
             "atom": "dev-foo/bar",
-            "results": sorted({
+            "results": sorted({  # type: ignore[typeddict-item]
                 PkgcheckResult(
                     PkgcheckResultPriority("style", "cyan"),
                     "MinorNitpick",

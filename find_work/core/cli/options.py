@@ -37,10 +37,10 @@ class OptionsBase(BaseModel, ABC):
     #: Subcommand options.
     children: dict[str, "OptionsBase"] = Field(default_factory=dict)
 
-    def __getitem__(self, key: str) -> Any:
+    def __getitem__(self, key: str) -> object:
         return getattr(self, key)
 
-    def __setitem__(self, key: str, value: Any) -> None:
+    def __setitem__(self, key: str, value: object) -> None:
         setattr(self, key, value)
 
     @property
@@ -78,7 +78,7 @@ class MainOptions(OptionsBase):
     only_installed: bool = False
 
     @validate_call
-    def override(self, opt_module: str, opt_name: str, value: Any) -> None:
+    def override(self, opt_module: str, opt_name: str, value: object) -> None:
         """
         Override an option in one of the children.
 
@@ -92,7 +92,7 @@ class MainOptions(OptionsBase):
             target = target.children[opt_group]
         target[opt_name] = value
 
-    def get_reporter_for(self, result_type: type) -> "AbstractReporter":
+    def get_reporter_for[T](self, result_type: T) -> "AbstractReporter[T]":
         """
         Get a reporter to output results.
 
@@ -119,14 +119,14 @@ class MainOptions(OptionsBase):
                            f"with '{self.reporter_name}' reporter")
 
     @staticmethod
-    def echo(message: Any | None = None, **kwargs: Any) -> None:
+    def echo(message: object | None = None, **kwargs: Any) -> None:
         """
         Simple alias to :py:func:`click.echo`.
         """
 
         click.echo(message, **kwargs)
 
-    def vecho(self, message: Any | None = None, **kwargs: Any) -> None:
+    def vecho(self, message: object | None = None, **kwargs: Any) -> None:
         """
         Alias to :py:func:`click.echo` but with our verbosity settings.
         """
@@ -134,7 +134,7 @@ class MainOptions(OptionsBase):
         if self.verbose:
             click.echo(message, **kwargs)
 
-    def secho(self, message: Any | None = None, **kwargs: Any) -> None:
+    def secho(self, message: object | None = None, **kwargs: Any) -> None:
         """
         Alias to :py:func:`click.secho` but with our color settings.
         """
@@ -153,4 +153,4 @@ class MainOptions(OptionsBase):
 
     @property
     def attr_order(self) -> Sequence[str]:
-        return tuple()
+        return ()

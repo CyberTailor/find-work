@@ -1,12 +1,10 @@
 # SPDX-License-Identifier: WTFPL
-# SPDX-FileCopyrightText: 2024 Anna <cyber@sysrq.in>
+# SPDX-FileCopyrightText: 2024-2026 Anna <cyber@sysrq.in>
 # No warranty
 
 """
 Results reporter for machine-readable XML output.
 """
-
-from typing import Any, TypeVar
 
 from pydantic import validate_call
 
@@ -23,10 +21,8 @@ try:
 except ModuleNotFoundError:
     _HAS_LXML = False
 
-T = TypeVar("T")
 
-
-class XmlReporter(AbstractReporter[T]):
+class XmlReporter[T](AbstractReporter[T]):
     """
     XML reporter using the lxml library.
     """
@@ -34,12 +30,12 @@ class XmlReporter(AbstractReporter[T]):
     reporter_name = "xml"
     _root: ET._Element
 
-    def __enter__(self) -> "XmlReporter":
+    def __enter__(self) -> "XmlReporter[T]":
         self._root = ET.Element("FindWork")
 
         return self
 
-    def __exit__(self, *args: Any) -> None:
+    def __exit__(self, *args: object) -> None:
         ET.indent(self._root, space=" " * 4, level=0)
         self.options.echo(ET.tostring(self._root, encoding="unicode"))
 

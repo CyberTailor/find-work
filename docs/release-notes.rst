@@ -12,6 +12,8 @@ Release Notes
 
 - Remove the timeout in :py:func:`~.aiohttpsession`.
 
+- Drop Python 3.11 support.
+
 1.0.0
 -----
 
