@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Anna <cyber@sysrq.in>
 # SPDX-License-Identifier: WTFPL
 
-RELEASE = 1.0.1
+RELEASE = 1.0.2
 RELEASE_REGEX = $(subst .,[.],$(RELEASE))
 V ?= $(error Usage: make bump V=1.2.3)
 

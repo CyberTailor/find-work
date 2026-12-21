@@ -5,7 +5,7 @@
 Release Notes
 =============
 
-1.0.1-next
+1.0.2
 ----------
 
 - Fix typing annotations in :py:meth:`.get_reporter_for`.
