@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CC0-1.0
-# SPDX-FileCopyrightText: 2023-2025 Anna <cyber@sysrq.in>
+# SPDX-FileCopyrightText: 2023-2026 Anna <cyber@sysrq.in>
 
 kind: pipeline
 type: docker
@@ -8,6 +8,6 @@ name: default
 steps:
   - name: test
     image: fedorapython/fedora-python-tox:latest
-    environment:
-      TOX_PARAMS: >-
-        -c pyproject.toml
+    commands:
+      - dnf -y --setopt=tsflags=nodocs --setopt=deltarpm=false install uv
+      - make -kf Makefile.dev

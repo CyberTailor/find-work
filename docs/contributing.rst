@@ -16,11 +16,11 @@ First, get the source code:
 
    git clone https://git.sysrq.in/find-work
 
-Make some changes and run the tests and the linters:
+Make some changes, install :pypi:`uv` and run the tests and the linters:
 
 .. prompt:: bash
 
-   tox run
+   make -f Makefile.dev
 
 Commit the changes. Your commit message should conform to the following
 standard::

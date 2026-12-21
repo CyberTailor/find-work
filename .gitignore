@@ -2,9 +2,12 @@
 # SPDX-FileCopyrightText: 2022-2024 Anna <cyber@sysrq.in>
 
 .tox
+.venv
+.venv-*
 
 __pycache__
 *.pyo
+uv.lock
 
 completions
 docs/_build
