@@ -53,7 +53,7 @@ bump:
 	sed "s/$(RELEASE_REGEX)/$(V)/" -i \
 		find_work/core/constants.py \
 		docs/conf.py \
-		Makefile
+		Makefile.dev
 	sed "s/$(RELEASE_REGEX)-next/$(V)/" -i docs/release-notes.rst
 
 tag:
