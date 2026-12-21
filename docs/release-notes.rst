@@ -8,6 +8,8 @@ Release Notes
 1.0.1-next
 ----------
 
+- Fix typing annotations in :py:meth:`.get_reporter_for`.
+
 *Dependencies introduced:*
 
 * :pypi:`appdirs`

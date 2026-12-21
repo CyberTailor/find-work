@@ -92,7 +92,7 @@ class MainOptions(OptionsBase):
             target = target.children[opt_group]
         target[opt_name] = value
 
-    def get_reporter_for[T](self, result_type: T) -> "AbstractReporter[T]":
+    def get_reporter_for[T](self, result_type: type[T]) -> "AbstractReporter[T]":
         """
         Get a reporter to output results.
 
