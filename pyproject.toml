@@ -18,10 +18,10 @@ license-files = { globs = ["LICENSES/*"] }
 requires-python = ">=3.12"
 dependencies = [
     "aiohttp<4,>=3",
+    "appdirs",
     "click",
     "click-aliases",
     "deepmerge",
-    "platformdirs<5,>=4",
     "pluggy<2",
     "pydantic<3,>=2",
     "requests<3,>=2",
@@ -62,6 +62,7 @@ test = [
     "pytest-import-check",
 ]
 typecheck = [
+    "appdirs-stubs",
     "lxml-stubs",
     "mypy",
     "types-requests",

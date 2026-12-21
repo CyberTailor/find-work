@@ -5,6 +5,17 @@
 Release Notes
 =============
 
+1.0.1-next
+----------
+
+*Dependencies introduced:*
+
+* :pypi:`appdirs`
+
+*Dependencies removed:*
+
+* :pypi:`platformdirs`
+
 1.0.1
 -----
 

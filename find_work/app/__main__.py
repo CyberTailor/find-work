@@ -11,8 +11,8 @@ from pathlib import Path
 
 import click
 import pluggy
+from appdirs import AppDirs
 from deepmerge import always_merger
-from platformdirs import PlatformDirs
 
 from find_work.core.cli import colors_disabled_by_env
 from find_work.core.cli.options import MainOptions
@@ -70,8 +70,8 @@ def load_config() -> ConfigRoot:
         with open(system_config, "rb") as file:
             always_merger.merge(toml, tomllib.load(file))
 
-    dirs = PlatformDirs(PACKAGE, ENTITY, roaming=True)
-    user_config = dirs.user_config_path / "config.toml"
+    dirs = AppDirs(PACKAGE, ENTITY, roaming=True)
+    user_config = Path(dirs.user_config_dir) / "config.toml"
     if user_config.is_file():
         with open(user_config, "rb") as file:
             always_merger.merge(toml, tomllib.load(file))
