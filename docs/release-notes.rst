@@ -5,8 +5,16 @@
 Release Notes
 =============
 
-1.0.2
+1.0.2-next
 ----------
+
+- Allow passing custom headers to :py:func:`~.aiohttp_session`.
+
+- Lazy-import :pypi:`aiohttp` and :pypi:`requests` in
+  :py:mod:`find_work.core.utils`.
+
+1.0.2
+-----
 
 - Fix typing annotations in :py:meth:`.get_reporter_for`.
 
