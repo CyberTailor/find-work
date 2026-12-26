@@ -10,8 +10,12 @@ import re
 import warnings
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
+from typing import Any
 
 import aiohttp
+from aiohttp import hdrs
+from aiohttp.typedefs import LooseHeaders, StrOrURL
+from multidict import CIMultiDict
 from pydantic import validate_call
 
 from find_work.core.constants import USER_AGENT
@@ -102,14 +106,27 @@ def extract_package_name(line: str) -> str | None:
     return "/".join([category, name])
 
 
+@validate_call
 @asynccontextmanager
-async def aiohttp_session() -> AsyncGenerator[aiohttp.ClientSession, None]:
+async def aiohttp_session(
+    base_url: StrOrURL | None = None, *,
+    headers: LooseHeaders | None = None, **kwargs: Any
+) -> AsyncGenerator[aiohttp.ClientSession, None]:
     """
     Construct an :py:class:`aiohttp.ClientSession` object with our settings.
+
+    :param base_url: Base part of the URL
+    :param headers: HTTP Headers to send with every request
     """
 
-    headers = {"user-agent": USER_AGENT}
-    session = aiohttp.ClientSession(headers=headers)
+    real_headers: CIMultiDict[str]
+    if headers is None:
+        real_headers = CIMultiDict()
+    else:
+        real_headers = CIMultiDict(headers)
+
+    real_headers[hdrs.USER_AGENT] = USER_AGENT
+    session = aiohttp.ClientSession(base_url, headers=real_headers, **kwargs)
 
     try:
         yield session

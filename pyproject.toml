@@ -22,6 +22,7 @@ dependencies = [
     "click",
     "click-aliases",
     "deepmerge",
+    "multidict<8,>=4",
     "pluggy<2",
     "pydantic<3,>=2",
     "requests<3,>=2",
