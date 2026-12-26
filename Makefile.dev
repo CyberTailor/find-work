@@ -19,14 +19,12 @@ lint-all: lint-reuse lint-pyflakes lint-pycodestyle lint-bandit
 
 test-py%:
 	UV_PROJECT_ENVIRONMENT=.venv-$* uv run \
-		--python $* --group test \
-		--extra tabulate --extra xml \
+		--python $* --group test --all-extras \
 		pytest -vv
 
 typecheck-py%:
 	UV_PROJECT_ENVIRONMENT=.venv-$* uv run \
-		--python $* --group typecheck \
-		--extra tabulate --extra xml \
+		--python $* --group typecheck --all-extras \
 		mypy --explicit-package-bases find_work
 
 lint-reuse:

@@ -141,13 +141,6 @@ module = [
 disallow_untyped_defs = false
 check_untyped_defs = true
 
-[[tool.mypy.overrides]]
-module = [
-    "click_aliases",
-    "deepmerge",
-]
-ignore_missing_imports = true
-
 [tool.bandit]
 exclude_dirs = [
     "find_work/app/tests",
