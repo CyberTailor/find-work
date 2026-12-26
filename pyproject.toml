@@ -17,14 +17,15 @@ license = "WTFPL"
 license-files = { globs = ["LICENSES/*"] }
 requires-python = ">=3.12"
 dependencies = [
-    "aiohttp<4,>=3",
     "appdirs",
     "click",
     "click-aliases",
     "deepmerge",
-    "multidict<8,>=4",
     "pluggy<2",
     "pydantic<3,>=2",
+
+    "aiohttp<4,>=3",
+    "multidict<8,>=4",
     "requests<3,>=2",
 ]
 classifiers = [
@@ -44,6 +45,13 @@ classifiers = [
 keywords = ["gentoo", "ebuild", "repository", "maintainer"]
 
 [project.optional-dependencies]
+aiohttp = [
+    "aiohttp<4,>=3",
+    "multidict<8,>=4",
+]
+requests = [
+    "requests<3,>=2",
+]
 tabulate = [
     "tabulate",
 ]

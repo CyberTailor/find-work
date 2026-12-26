@@ -10,20 +10,16 @@ import re
 import warnings
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
-from typing import Any
+from typing import Any, Optional, TYPE_CHECKING
 
-import aiohttp
-from aiohttp import hdrs
-from aiohttp.typedefs import LooseHeaders, StrOrURL
-from multidict import CIMultiDict
 from pydantic import validate_call
 
 from find_work.core.constants import USER_AGENT
 
-with warnings.catch_warnings():
-    # Disable annoying warning shown to LibreSSL users
-    warnings.simplefilter("ignore")
+if TYPE_CHECKING:
+    import aiohttp
     import requests
+    from aiohttp.typedefs import LooseHeaders, StrOrURL
 
 _pkgname_re = r"[\w][-+\w]*?"
 _version_re = r"""
@@ -106,18 +102,21 @@ def extract_package_name(line: str) -> str | None:
     return "/".join([category, name])
 
 
-@validate_call
 @asynccontextmanager
 async def aiohttp_session(
-    base_url: StrOrURL | None = None, *,
-    headers: LooseHeaders | None = None, **kwargs: Any
-) -> AsyncGenerator[aiohttp.ClientSession, None]:
+    base_url: Optional["StrOrURL"] = None, *,
+    headers: Optional["LooseHeaders"] = None, **kwargs: Any
+) -> AsyncGenerator["aiohttp.ClientSession", None]:
     """
     Construct an :py:class:`aiohttp.ClientSession` object with our settings.
 
     :param base_url: Base part of the URL
     :param headers: HTTP Headers to send with every request
     """
+
+    import aiohttp
+    from aiohttp import hdrs
+    from multidict import CIMultiDict
 
     real_headers: CIMultiDict[str]
     if headers is None:
@@ -134,10 +133,15 @@ async def aiohttp_session(
         await session.close()
 
 
-def requests_session() -> requests.Session:
+def requests_session() -> "requests.Session":
     """
     Construct a :py:class:`requests.Session` object with our settings.
     """
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        import requests
+
     session = requests.Session()
     session.headers["user-agent"] = USER_AGENT
     return session
